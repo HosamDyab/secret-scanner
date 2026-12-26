@@ -1,3 +1,5 @@
+![secret-scanner, by Hosam Dyab](docs/banner.webp)
+
 # secret-scanner
 
 [![CI](https://github.com/HosamDyab/secret-scanner/actions/workflows/ci.yml/badge.svg)](https://github.com/HosamDyab/secret-scanner/actions/workflows/ci.yml)
@@ -59,6 +61,10 @@ Revoke the key first. Removing it from the code, or even from the history, does 
 ## Limits
 
 Passwords made of ordinary words have low entropy and are missed. Keys are not tested against the provider, so an old and already revoked key is still reported. Merge commits are not inspected.
+
+## Tests
+
+![Test run of secret-scanner, shortened](docs/tests.webp)
 
 ## Development
 
