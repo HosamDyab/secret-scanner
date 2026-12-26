@@ -8,7 +8,7 @@ Finds passwords, tokens and private keys in source code, and in the full git his
 
 ![secret-scanner running in a terminal](docs/screenshot.webp)
 
-### [Try it in your browser](https://hosamdyab.github.io/#try)
+### [Try it in your browser](https://hosamdyab.github.io/lab/)
 
 Paste your own text and see the result. Nothing is sent anywhere: the browser version gives the same answers as this Python version.
 
