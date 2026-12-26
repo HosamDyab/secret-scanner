@@ -4,6 +4,8 @@
 
 Finds passwords, tokens and private keys in source code, and in the full git history, where deleted secrets live on. No dependencies.
 
+![secret-scanner running in a terminal](docs/screenshot.webp)
+
 ## Install and run
 
 ```bash
