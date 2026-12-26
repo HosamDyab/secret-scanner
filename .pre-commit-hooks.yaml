@@ -1,0 +1,5 @@
+- id: secret-scanner
+  name: secret-scanner
+  entry: secret-scanner --staged
+  language: python
+  pass_filenames: false

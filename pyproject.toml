@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "secret-scanner"
+description = "Finds credentials in files and in the full git history"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Hosam Dyab" }]
+dynamic = ["version"]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+[project.scripts]
+secret-scanner = "secret_scanner.cli:main"
+
+[tool.setuptools]
+packages = ["secret_scanner"]
+
+[tool.setuptools.dynamic]
+version = { attr = "secret_scanner.__version__" }
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
