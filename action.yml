@@ -1,0 +1,28 @@
+name: secret-scanner
+description: Finds passwords, tokens and private keys in your code and in the git history
+author: Hosam Dyab
+branding:
+  icon: key
+  color: yellow
+inputs:
+  path:
+    description: Folder to scan
+    default: "."
+  history:
+    description: Scan every commit too. Needs fetch-depth 0 in the checkout step
+    default: "false"
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.13"
+    - name: Scan
+      shell: bash
+      env:
+        SCAN_PATH: ${{ inputs.path }}
+        SCAN_HISTORY: ${{ inputs.history }}
+      run: |
+        export PYTHONPATH="$GITHUB_ACTION_PATH"
+        python -m secret_scanner "$SCAN_PATH"
+        if [ "$SCAN_HISTORY" = "true" ]; then python -m secret_scanner "$SCAN_PATH" --history; fi

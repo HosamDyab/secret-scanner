@@ -44,12 +44,25 @@ AWS, GitHub, GitLab, Slack, Stripe and Google keys, private keys, JSON Web Token
 
 Known key formats are matched exactly. The generic rule also measures Shannon entropy, because `"q9X2vLm8Rt4Z"` is probably a secret and `"changeme123"` is not. A false positive is silenced with the comment `secret-scanner: ignore`.
 
-## Pre-commit hook
+## Use it in your project
+
+**GitHub Actions**, one step, checks every push:
+
+```yaml
+- uses: actions/checkout@v4
+  with:
+    fetch-depth: 0
+- uses: HosamDyab/secret-scanner@v1
+  with:
+    history: true
+```
+
+**Pre-commit hook**, stops a secret before it is committed:
 
 ```yaml
 repos:
   - repo: https://github.com/HosamDyab/secret-scanner
-    rev: main
+    rev: v1
     hooks:
       - id: secret-scanner
 ```
